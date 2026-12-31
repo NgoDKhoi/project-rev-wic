@@ -1,18 +1,31 @@
-# Internal AI agent workspace, private docs & submission packages (kept local only)
+# Local-only private docs, datasets, AI configs & competition archive
+competition/
+docs/ssot/
+data/
 .agents/
 AGENTS.md
-docs/
-submissions/
 round1/figures/
 
-# Archives, Python / build / OS / Office temp files
+# Archives & temp files
 *.rar
 *.zip
-__pycache__/
-*.py[cod]
-.venv/
-venv/
 ~$*.docx
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Python / tests / virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Vite / Frontend builds
+node_modules/
+dist/
+build/
+.env
+.env.local

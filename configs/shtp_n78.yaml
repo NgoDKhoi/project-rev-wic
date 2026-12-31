@@ -1,0 +1,66 @@
+# LASense 5th — SHTP Corridor Baseline Configuration (Stage 1)
+# Matches verified physics benchmarks in docs/architecture.md & round1/LASense_r1_sim.py
+
+project:
+  name: "LASense 5th"
+  site: "Saigon Hi-Tech Park (SHTP), Thu Duc City, HCMC"
+  stage: 1
+
+radio:
+  primary_band: "n78"
+  fc_hz: 3.75e9               # VNPT n78 baseline (n41 alternative: 2.55e9)
+  bandwidth_hz: 100.0e6
+  tdd_pattern: "4:1"          # 4 DL slots : 1 UL slot (30 kHz SCS, 0.5 ms slot)
+  eta_dl: 0.75
+  eirp_sky_stage1_dbm: 50.0
+  eirp_sky_stage2_dbm: 65.0
+  night_mode: "wake_on_ssb_pulsed_burst"
+  ssb_bandwidth_hz: 7.2e6
+
+receiver_node:
+  channels: 2                 # Coherent Reference + Surveillance RX-only
+  gr_dbi: 16.0                # Planar uptilt panel (~25x25 cm)
+  nf_db: 6.0
+  l_sys_db: 8.0
+  m_urban_clutter_db: 12.0
+  sync: "1PPS/GPSDO + Reference Channel"
+  eca_b_cancel_target_db: 50.0
+
+detection:
+  t_coh_short_s: 0.02
+  t_coh_long_s: 0.20
+  snr_body_req_db: 13.0
+  snr_blades_req_db: 10.0
+  rcs_body_m2: 0.01
+  rcs_blades_m2: 3.0e-4
+  pfa_target: 1.0e-6
+  pfa_r1_demo: 1.0e-4
+
+privacy:
+  min_altitude_m: 30.0        # Hard edge cutoff (<30 m excluded, Law 91/2025/QH15)
+  max_altitude_m: 300.0
+  decode_subscriber_payload: false
+
+# Placeholder rooftop coordinates for 3-node SHTP virtual fence (replace in R2)
+nodes:
+  - id: "RX-01"
+    lat: 10.8505
+    lon: 106.7945
+    alt_m: 28.0
+  - id: "RX-02"
+    lat: 10.8548
+    lon: 106.7992
+    alt_m: 32.0
+  - id: "RX-03"
+    lat: 10.8476
+    lon: 106.8015
+    alt_m: 30.0
+
+geofences:
+  - id: "SHTP-LAE-CORRIDOR"
+    type: "authorized_corridor"
+    max_alt_m: 120.0
+  - id: "SHTP-RESTRICTED-CORE"
+    type: "restricted_zone"
+    min_alt_m: 30.0
+    max_alt_m: 300.0
