@@ -1,0 +1,22 @@
+# Internal AI agent workspace, proposal drafts & private submission files (kept local only)
+.agents/
+AGENTS.md
+docs/
+present/
+round1/*.docx
+round1/figures/
+round1/danh_gia_rev_wic_2026.md
+WIC-2026-UnITEd-NgoDinhKhoi/
+WIC-2026-UnITEd-NgoDinhKhoi.*
+*.rar
+*.zip
+
+# Python / build / OS / Office temp files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db
